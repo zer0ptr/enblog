@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { getPostDescription } from "@/utils/getPostDescription";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
 import Datetime from "./Datetime.astro";
@@ -10,7 +11,8 @@ type Props = {
 
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 
-const { title, description, ...props } = data;
+const { title, pubDatetime, modDatetime, timezone } = data;
+const description = getPostDescription(Astro.props);
 ---
 
 <li class="my-6">
@@ -26,6 +28,6 @@ const { title, description, ...props } = data;
       {title}
     </Heading>
   </a>
-  <Datetime {...props} />
+  <Datetime {pubDatetime} {modDatetime} {timezone} />
   <p>{description}</p>
 </li>
