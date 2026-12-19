@@ -3,7 +3,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://zer0ptr.github.io/enblog/",
+    url: "https://is.zer0ptr.icu",
     title: "zer0ptr's blog",
     description: "Hailin Zheng's blog",
     author: "Hailin Zheng",

@@ -24,7 +24,7 @@ import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
-  base: "/enblog",
+  // base: "/enblog",
   integrations: [
     mdx(),
     sitemap({
